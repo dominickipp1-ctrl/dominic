@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPad Homescreen Beige</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, warm, persönlich – wie ein Setup-Guide eines Creators
+   IDEA: ein Moodboard aus Leinen und Sand, das direkt den fertigen iPad-Screen zeigt
+   PICTURE: großer iPad-Mock-up mit Hintergrund, Widgets und Dock, umschaltbar
+   COLOUR and TYPE: Sand #efe3d3, Latte #c9a687, Espresso #4a3728 (Nacht: Espresso-Grund); Outfit
+   LAYOUT: Mock-up oben, Hintergrund-Galerie, dann Seitenplan und Schritte in einer Spalte */
+:root{color-scheme:light dark;--bg:light-dark(#f3ebe0,#231a14);--card:light-dark(#fbf6ef,#2f241c);--ink:light-dark(#3d2e22,#f1e6d8);--soft:light-dark(#7d6754,#c8b39c);--line:light-dark(#e2d4c2,#45362a);--acc:light-dark(#a9784f,#d9ac82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:500;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:500;margin:0 0 18px;text-wrap:balance}
+h3{font-size:18px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.lead{color:var(--soft);font-size:17px}
+/* iPad mock */
+.ipad{margin:28px auto 0;max-width:900px;aspect-ratio:2752/2064;border-radius:clamp(18px,3vw,38px);padding:clamp(8px,1.2vw,14px);background:#1c1714;box-shadow:0 30px 60px -20px rgba(60,40,20,.45)}
+.scr{position:relative;width:100%;height:100%;border-radius:clamp(12px,2vw,26px);overflow:hidden;background-size:cover;background-position:center;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr)) auto;gap:3.2% 2.4%;padding:5% 5% 2.5%}
+.w{border-radius:clamp(8px,1.6vw,20px);background:rgba(255,250,243,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.55);color:#4a3728;padding:5% 7%;font-size:clamp(7px,1.2vw,14px);line-height:1.3;overflow:hidden}
+.w b{display:block;font-weight:600;font-size:1.05em}.w .big{font-size:2.4em;font-weight:300;line-height:1}
+.w small{opacity:.7}
+.ic{display:grid;place-items:center}
+.ic i{width:62%;aspect-ratio:1;border-radius:24%;background:linear-gradient(150deg,#e9d6bf,#c9a687);box-shadow:0 2px 6px rgba(80,50,30,.18);display:block}
+.dock{grid-column:1/-1;justify-self:center;display:flex;gap:clamp(4px,1vw,12px);padding:clamp(4px,.8vw,10px);border-radius:clamp(10px,1.8vw,22px);background:rgba(255,250,243,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dock i{width:clamp(18px,4.2vw,50px);aspect-ratio:1;border-radius:24%;background:linear-gradient(150deg,#e9d6bf,#b98f6e);display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+figcaption{padding:10px 4px 2px}figcaption span{color:var(--soft);font-size:14px;display:block}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:18px;font-size:15px}
+/* pages plan */
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.pg ul{margin:8px 0 0;padding-left:18px}.pg li{margin:4px 0}
+.k{color:var(--acc);font-weight:600;font-size:14px}
+/* steps */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 26px 64px;border-left:1px solid var(--line);margin-left:20px}
+ol.steps>li:last-child{border-color:transparent}
+ol.steps>li::before{content:counter(s);position:absolute;left:-21px;top:-4px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:500}
+ol.steps>li>p{margin-left:0}
+.path{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 10px;font-size:15px}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.scr{transition:background-image .4s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <h1>Dein iPad Pro 13″ im Beige-Look</h1>
+    <p class="lead">Drei Hintergründe in der vollen Auflösung deines iPads, ein Plan für drei Homescreen-Seiten und die Schritte, mit denen du alles in etwa 15 Minuten einrichtest.</p>
+    <div class="ipad" aria-label="Vorschau des fertigen Homescreens">
+      <div class="scr" id="scr">
+        <div class="w" style="grid-column:1/3;grid-row:1/3"><b>Freitag, 4. Dez.</b><small>10:00 Content planen</small><br><small>14:30 Call Agentur</small><br><small>17:00 Mails</small></div>
+        <div class="w" style="grid-column:3/4;grid-row:1/2"><span class="big">9°</span><small>Bewölkt</small></div>
+        <div class="w" style="grid-column:4/5;grid-row:1/2"><span class="big">10:42</span></div>
+        <div class="ic"><i></i></div><div class="ic"><i></i></div>
+        <div class="ic"><i></i></div><div class="ic"><i></i></div>
+        <div class="w" style="grid-column:3/5;grid-row:2/3"><b>To-dos</b><small>○ 3 Videos schneiden<br>○ Shop-Bestellungen prüfen</small></div>
+        <div class="w" style="grid-column:1/3;grid-row:3/5"><b>Notizen</b><small>Ideen für nächste Woche …</small></div>
+        <div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div>
+        <div class="ic"><i></i></div><div class="w" style="grid-column:4/7;grid-row:4/5"><b>Musik</b><small>Lo-fi Focus · weiter abspielen</small></div>
+        <div class="dock"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="tabs" role="group" aria-label="Hintergrund in der Vorschau wählen">
+      <button data-wp="sand-arches" aria-pressed="true">Sand Arches</button>
+      <button data-wp="soft-blur" aria-pressed="false">Soft Blur</button>
+      <button data-wp="linen-sun" aria-pressed="false">Linen Sun</button>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="in">
+    <h2>Die Hintergründe</h2>
+    <div class="gal">
+      <figure><img src="sand-arches.jpg" alt="Hintergrund Sand Arches: Bögen in Sand- und Latte-Tönen mit Sonne"><figcaption><b>Sand Arches</b><span>Bögen und Sonne, der klassische Aesthetic-Look</span></figcaption></figure>
+      <figure><img src="soft-blur.jpg" alt="Hintergrund Soft Blur: weiche, verschwommene Beige- und Pfirsich-Flächen"><figcaption><b>Soft Blur</b><span>Sehr ruhig, Widgets wirken darauf am saubersten</span></figcaption></figure>
+      <figure><img src="linen-sun.jpg" alt="Hintergrund Linen Sun: Sonne über sanften Dünen"><figcaption><b>Linen Sun</b><span>Sonnenuntergang über Dünen, schön für den Sperrbildschirm</span></figcaption></figure>
+    </div>
+    <div class="note"><b>So speicherst du ein Bild:</b> Bild lange antippen und „Zu Fotos hinzufügen“ wählen. Klappt das in der Claude-App nicht, öffne diese Seite in Safari (Teilen → In Safari öffnen) und mach es dort. Jedes Bild ist 2752 × 2752 Pixel groß, also quadratisch. Damit passt es im Hoch- und im Querformat.</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Der Plan: drei Seiten, drei Stimmungen</h2>
+    <div class="pages">
+      <div class="pg"><span class="k">Seite 1</span><h3>Arbeit</h3>
+        <ul><li>Widget <b>Kalender</b>, groß, oben links</li><li>Widget <b>Erinnerungen</b>, mittel</li><li>Widgets <b>Wetter</b> und <b>Uhr</b>, klein</li><li>Apps: Mail, Shopify, Dateien, Claude, Google Drive</li></ul></div>
+      <div class="pg"><span class="k">Seite 2</span><h3>Content</h3>
+        <ul><li>Widget <b>Fotos</b>, groß (zeigt Highlights in Beige-Tönung)</li><li>Widget <b>Batterien</b>, klein (Pencil und AirPods)</li><li>Apps: Kamera, CapCut, Canva, TikTok, Instagram, Lightroom</li></ul></div>
+      <div class="pg"><span class="k">Seite 3</span><h3>Chill &amp; Lernen</h3>
+        <ul><li>Widget <b>Musik</b> oder Spotify, mittel</li><li>Widget <b>Notizen</b> oder Goodnotes, groß</li><li>Apps: YouTube, Netflix, Bücher, Disney+, Spiele</li></ul></div>
+    </div>
+    <div class="note"><b>Dock</b> (immer sichtbar): Safari, Nachrichten, Notizen, Fotos, Kalender, Claude. Halte die erste Seite luftig. Der Look aus den Videos kommt vor allem von freien Flächen.</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Schritt für Schritt</h2>
+    <ol class="steps">
+      <li><h3>Hintergrund speichern</h3><p>Lieblingsbild oben lange antippen, dann „Zu Fotos hinzufügen“.</p></li>
+      <li><h3>Hintergrund setzen</h3><p><span class="path">Einstellungen → Hintergrundbild → Neues Hintergrundbild hinzufügen → Fotos</span>. Bild wählen und Perspektivzoom ausschalten. Für den Homescreen „Original“ nehmen, nicht „Unschärfe“.</p></li>
+      <li><h3>Icons beige tönen</h3><p>Auf dem Homescreen eine freie Stelle lange drücken, dann <span class="path">Bearbeiten → Anpassen</span>. Wähle „Getönt“ und schieb den Farbregler auf ein warmes Beige oder Sand. Mit der Pipette kannst du die Farbe direkt aus dem Hintergrund nehmen. Stell die Icons auf „Groß“, dann verschwinden die App-Namen und alles wirkt ruhiger.</p></li>
+      <li><h3>Aufräumen</h3><p>Erst alle Apps, die du selten brauchst, in die App-Mediathek verschieben: lange drücken, dann „Vom Homescreen entfernen“. Gelöscht wird dabei nichts.</p></li>
+      <li><h3>Widgets hinzufügen</h3><p>Lange drücken, dann <span class="path">Bearbeiten → Widget hinzufügen</span>. Setz die Widgets nach dem Plan oben. Die Tönung aus Schritt 3 färbt sie automatisch mit.</p></li>
+      <li><h3>Optional: eigene Widgets</h3><p>Mit den Apps <b>Widgetsmith</b> oder <b>Color Widgets</b> (kostenlos im App Store) baust du Uhr-, Datums- und Zitat-Widgets in genau deinen Farben. Nimm als Hintergrund <b>#EFE3D3</b> und als Schrift <b>#4A3728</b>.</p></li>
+      <li><h3>Optional: Fokus pro Seite</h3><p><span class="path">Einstellungen → Fokus → Arbeiten → Bildschirme anpassen</span>. Dort nur Seite 1 anhaken. Abends nimmst du den Fokus „Freizeit“ mit Seite 3. So siehst du immer nur, was gerade passt.</p></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band"><div class="in">Die Uhrzeit und die Termine in der Vorschau sind Beispiele. Die Menünamen können je nach iPadOS-Version leicht abweichen.</div></footer>
+
+<script>
+{
+  const scr = document.getElementById('scr');
+  const btns = document.querySelectorAll('[data-wp]');
+  const set = n => {
+    scr.style.backgroundImage = `url(${n}.jpg)`;
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.wp === n));
+  };
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.wp)));
+  set('sand-arches');
+}
+</script>
+</body>
+</html>
